@@ -16,7 +16,7 @@ public class Card {
     private String numberOfCard;
 
     @ManyToOne
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user")
     private User user;
 
     @Enumerated(EnumType.STRING)
