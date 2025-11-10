@@ -56,4 +56,11 @@ public class User {
     public String getFullName() {
         return firstName + " " + middleName + " " + lastName;
     }
+
+    @Override
+    public String toString() {
+        return "Email: " + email + "\n" +
+                "Full Name: " + getFullName() + "\n" +
+                "Password: " + password + "\n";
+    }
 }

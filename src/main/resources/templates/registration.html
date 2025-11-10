@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Регистрация</title>
+</head>
+<body>
+<h2>Регистрация</h2>
+
+<form th:action="@{/register}" id="register-form" method="post">
+  <div>
+    <label>ФИО</label>
+    <input type="text" name="fullname" id="fullname"/>
+  </div>
+  <div>
+    <label>Email:</label>
+    <input type="email" name="email" id="email" required/>
+  </div>
+  <div>
+    <label>Пароль:</label>
+    <input type="password" name="password" id="password" required/>
+  </div>
+  <button type="submit">Создать аккаунт</button>
+</form>
+
+<script>
+  document.getElementById("register-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const fullname = document.getElementById('fullname').value.trim();
+    const [lastname = '', firstname = '', middlename = ''] = fullname.split(' ');
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    const user = {
+      lastName: lastname,
+      firstName: firstname,
+      middleName: middlename,
+      email,
+      password
+    };
+
+    console.log(user);
+
+    try {
+      const response = await fetch("/registration", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(user)
+      });
+
+      if (response.ok) {
+        // После успешной регистрации делаем редирект на страницу логина
+        window.location.href = "/login";
+      } else {
+        const text = await response.text();
+        alert("Ошибка: " + text);
+      }
+    } catch (err) {
+      alert("Ошибка сети: " + err.message);
+    }
+  });
+</script>
+
+<p><a th:href="@{/login}">Уже есть аккаунт?</a></p>
+</body>
+</html>

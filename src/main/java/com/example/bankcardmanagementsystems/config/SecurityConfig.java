@@ -34,28 +34,16 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
                 .csrf(AbstractHttpConfigurer::disable)
-//                .cors(httpSecurityCorsConfigurer ->
-//                        httpSecurityCorsConfigurer.configurationSource(request ->
-//                                new CorsConfiguration().applyPermitDefaultValues()))
-//                .exceptionHandling(exception -> exception
-//                        .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/auth/**").permitAll()
+                        .requestMatchers("/auth/**", "/registration").permitAll()
+                        .requestMatchers("/registration").not().authenticated()
                         .anyRequest().permitAll()
                 )
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .formLogin(AbstractAuthenticationFilterConfigurer::permitAll)
-                        /*form -> form
-                        .loginPage("/login")
-                        .defaultSuccessUrl("/user/mainWindow").permitAll()*/
                 .userDetailsService(userService);
 
         return http.build();
     }
-
-//    @Bean
-//    public AuthenticationManager authenticationManagerBean(AuthenticationConfiguration authenticationConfiguration) throws Exception {
-//        return authenticationConfiguration.getAuthenticationManager();
-//    }
 }
